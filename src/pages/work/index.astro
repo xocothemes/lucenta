@@ -16,12 +16,12 @@ const filters = disciplineCounts(work);
         <span>Selected work</span>
       </span>
     </h1>
-    <p class="lead rise mt-8 max-w-[44ch]" style="--i:3">
+    <p class="lead rise mt-6 max-w-[44ch]" style="--i:3">
       Brands, websites, packaging and spaces for companies that would rather be seen. Every project here started with one idea and one&nbsp;colour.
     </p>
 
     <div class="rise mt-12 flex flex-wrap items-center justify-between gap-6" style="--i:4">
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by discipline" data-filters>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by discipline">
         <button type="button" class="chip filter gap-1.5" aria-pressed="true" data-filter="all">
           All <span class="text-mute">{work.length}</span>
         </button>
@@ -55,7 +55,7 @@ const filters = disciplineCounts(work);
               <a href={workHref(item)} class="work-row-link" data-follow-key={item.id}>
                 <span class="meta">{item.data.year}</span>
                 <span class="display display-md">{item.data.title}</span>
-                <span class="subhead hidden text-lg md:block">{item.data.headline}</span>
+                <span class="subhead hidden md:block">{item.data.headline}</span>
                 <span class="meta hidden lg:block">{item.data.disciplines.map(disciplineLabel).join(", ")}</span>
                 <Icon name="arrow-up-right" class="size-6 justify-self-end" />
               </a>
@@ -109,19 +109,6 @@ const filters = disciplineCounts(work);
   @media (min-width: 48rem) {
     .work-grid {
       grid-template-columns: 1fr 1fr;
-    }
-
-    /* Every third visible project runs full width, so the rhythm survives filtering. */
-    .work-grid > :nth-child(3n + 1 of :not([hidden])) {
-      grid-column: 1 / -1;
-    }
-
-    .work-grid > :nth-child(3n + 1 of :not([hidden])) :global(.card-media) {
-      aspect-ratio: 21 / 10;
-    }
-
-    .work-grid > :nth-child(3n of :not([hidden])) {
-      margin-top: clamp(0rem, 8vw, 9rem);
     }
   }
 

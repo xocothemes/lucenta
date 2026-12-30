@@ -10,12 +10,12 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer on-ink">
   <div class="shell pt-[clamp(5rem,3rem+6vw,9rem)]">
-    <a href={siteConfig.action.href} class="footer-cta group flex items-center gap-[0.15em]">
+    <a href={siteConfig.action.href} class="footer-cta group flex items-center gap-2">
       <span class="display display-xl">Let's talk</span>
       <span class="footer-arrow" aria-hidden="true"><Icon name="arrow-up-right" class="size-[0.5em]" stroke={1.5} /></span>
     </a>
 
-    <div class="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
+    <div class="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
       <div class="lg:col-span-4">
         <a href={`mailto:${siteConfig.email}`} class="display display-sm link-under">{siteConfig.email}</a>
         <p class="mt-5 max-w-sm text-mute">{siteConfig.summary}</p>
@@ -101,16 +101,16 @@ const year = new Date().getFullYear();
     place-items: center;
     width: 0.9em;
     height: 0.9em;
-    font-size: clamp(2.4rem, 0.6rem + 6.6vw, 7.75rem);
+    font-size: clamp(2.15rem, 1.45rem + 2.2vw, 3.75rem);
     border-radius: 999px;
     background: var(--signal);
     color: #0d0d0c;
-    transform: scale(0.7);
+    transform: scale(0.85);
     transition: transform 0.7s var(--ease-out-expo);
   }
 
   .footer-cta:hover .footer-arrow {
-    transform: scale(0.8) rotate(45deg);
+    transform: scale(0.95) rotate(45deg);
   }
 
   .footer-cta .display {

@@ -30,6 +30,11 @@ const work = defineCollection({
       cover: image(),
       coverAlt: z.string(),
       stills: z.array(z.object({ src: image(), alt: z.string() })).default([]),
+      /** Nine images for the full-screen wall. The fifth opens it. */
+      wall: z
+        .array(z.object({ src: image(), alt: z.string() }))
+        .refine((items) => items.length === 0 || items.length === 9, "List nine images, or none")
+        .default([]),
       results: z
         .array(z.object({ value: z.string(), label: z.string() }))
         .max(4)

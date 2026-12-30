@@ -7,7 +7,7 @@ import { noOrphan } from "@/lib/format";
 import type { Work } from "@/lib/work";
 
 interface Props {
-  /** Projects whose covers cycle in the headline capsule and the reel below. */
+  /** Projects whose covers cycle in the reel below the headline. */
   work: Work[];
 }
 
@@ -18,46 +18,27 @@ const span = years.length ? `${Math.min(...years)}–${String(Math.max(...years)
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))]">
+  <div class="shell pt-[calc(var(--header-h)+clamp(2.5rem,5vw,5.5rem))] text-center">
     <h1 id="hero-title" class="display display-xxl">
       {
         hero.lines.map((line, index) => (
           <span class="mask-line" style={`--i:${index + 1}`}>
-            <span>
-              {line}
-              {index === hero.capsuleLine && work.length > 0 && (
-                <span class="capsule" data-reel="1100" aria-hidden="true">
-                  {work.map((item, i) => (
-                    <Image
-                      src={item.data.cover}
-                      alt=""
-                      widths={[240, 480]}
-                      sizes="16rem"
-                      loading="eager"
-                      data-frame
-                      data-active={i === 0 ? "" : undefined}
-                    />
-                  ))}
-                </span>
-              )}
-            </span>
+            <span>{line}</span>
           </span>
         ))
       }
     </h1>
 
-    <div class="mt-[clamp(2.5rem,5vw,4.5rem)] grid items-end gap-8 lg:grid-cols-12">
-      <p class="lead rise max-w-[36ch] lg:col-span-5" style="--i:4">{noOrphan(hero.intro)}</p>
-      <div class="rise flex flex-wrap gap-3 lg:col-span-7 lg:justify-end" style="--i:5">
-        <Button href={siteConfig.action.href} label={siteConfig.action.label} />
-        <Button href="/work/" label="See the work" variant="ghost" arrow={false} />
-      </div>
+    <p class="lead rise mx-auto mt-[clamp(1.25rem,2vw,1.75rem)] max-w-[54ch] text-balance" style="--i:4">{noOrphan(hero.intro)}</p>
+    <div class="rise mt-[clamp(1.5rem,2.4vw,2.25rem)] flex flex-wrap justify-center gap-3" style="--i:5">
+      <Button href={siteConfig.action.href} label={siteConfig.action.label} />
+      <Button href="/work/" label="See the work" variant="ghost" arrow={false} />
     </div>
   </div>
 
   {
     work.length > 0 && (
-      <div class="showcase mt-[clamp(3rem,6vw,6rem)]" data-expand>
+      <div class="showcase mt-[clamp(0rem,1vw,1rem)]" data-expand>
         <a href="/work/" class="showcase-media" data-reel="1500" aria-label="See all work">
           {work.map((item, i) => (
             <Image
@@ -76,7 +57,7 @@ const span = years.length ? `${Math.min(...years)}–${String(Math.max(...years)
             <span class="showcase-labels display display-sm">
               {work.map((item, i) => (
                 <span data-frame-label data-active={i === 0 ? "" : undefined}>
-                  {item.data.title} <span class="subhead text-white/75">{item.data.headline}</span>
+                  {item.data.title} <span class="subhead text-[1em] text-white/75">{item.data.headline}</span>
                 </span>
               ))}
             </span>
@@ -88,19 +69,6 @@ const span = years.length ? `${Math.min(...years)}–${String(Math.max(...years)
 </section>
 
 <style>
-  .capsule {
-    position: relative;
-    display: inline-block;
-    width: 1.55em;
-    height: 0.72em;
-    margin-left: 0.12em;
-    vertical-align: 0.02em;
-    border-radius: 999px;
-    overflow: hidden;
-    background: var(--paper-2);
-  }
-
-  .capsule img,
   .showcase-frame {
     position: absolute;
     inset: 0;
@@ -110,7 +78,6 @@ const span = years.length ? `${Math.min(...years)}–${String(Math.max(...years)
     visibility: hidden;
   }
 
-  .capsule img[data-active],
   .showcase-frame[data-active] {
     visibility: visible;
     animation: frame-in 1.6s var(--ease-out-expo) both;

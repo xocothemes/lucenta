@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import type { Work } from "@/lib/work";
+
+/* Opens on the middle image at full screen, then pulls back to all nine as the page scrolls. */
+interface Props {
+  images: Work["data"]["wall"];
+}
+
+const { images } = Astro.props;
+const middle = Math.floor(images.length / 2);
+---
+
+<section class="wall-scene" aria-label="More from the project" data-wall>
+  <div class="wall-stage">
+    <ul class="wall" data-wall-grid>
+      {
+        images.map((item, index) => (
+          <li class="media wall-cell">
+            <Image
+              src={item.src}
+              alt={item.alt}
+              widths={index === middle ? [800, 1400, 2000] : [400, 700, 1100]}
+              sizes={index === middle ? "(max-aspect-ratio: 1/1) 150vh, 100vw" : "(max-aspect-ratio: 1/1) 50vh, 34vw"}
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .wall {
+    --gap: clamp(0.5rem, 0.3rem + 0.7vw, 1rem);
+    display: grid;
+    grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    height: 100svh;
+    padding: var(--gap);
+  }
+
+  .wall-cell {
+    border-radius: calc(var(--radius) * 0.6 * var(--open, 1));
+  }
+
+  /* Set by the motion script, so the wall is a plain grid without it. */
+  .wall-scene[data-pinned] {
+    height: 280vh;
+  }
+
+  .wall-scene[data-pinned] .wall-stage {
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+  }
+</style>

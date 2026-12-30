@@ -54,17 +54,17 @@ const share = cover ? await getImage({ src: cover, width: 1200 }) : undefined;
             )
           }
         </p>
-        <h1 class="display display-lg mt-8">
+        <h1 class="display display-lg mt-6">
           <span class="mask-line" style="--i:2"><span>{title}</span></span>
         </h1>
-        <p class="lead rise mt-8" style="--i:3">{noOrphan(description)}</p>
+        <p class="lead rise mt-5" style="--i:3">{noOrphan(description)}</p>
         <ul class="rise mt-8 flex flex-wrap gap-6" style="--i:4">
           {
             authors.map((person) => (
               <li class="flex items-center gap-3">
                 <Image src={person.data.portrait} alt="" width={96} height={96} class="size-12 rounded-full object-cover object-[50%_25%]" />
                 <span>
-                  <span class="block font-semibold">{person.data.name}</span>
+                  <span class="block font-medium">{person.data.name}</span>
                   <span class="block text-sm text-mute">{person.data.role}</span>
                 </span>
               </li>
@@ -131,8 +131,8 @@ const share = cover ? await getImage({ src: cover, width: 1200 }) : undefined;
   }
 
   .entry-prose > :global(p:first-child) {
-    font-size: 1.3em;
-    line-height: 1.45;
+    font-size: 1.15em;
+    line-height: 1.55;
     color: var(--ink);
   }
 </style>

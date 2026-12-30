@@ -1,8 +1,6 @@
 /** Homepage copy. */
 export const hero = {
-  lines: ["We make brands", "impossible", "to scroll past."],
-  /** The line that ends in the capsule of cycling project covers. */
-  capsuleLine: 1,
+  lines: ["We make brands", "impossible to scroll past."],
   intro:
     "Lucenta is an independent design studio for companies that would rather be seen. Identity, digital, packaging and campaigns, made by one small team in Lisbon and New York.",
 };

@@ -50,17 +50,12 @@ const { work, total } = Astro.props;
               </div>
               <div class="flex items-end justify-between gap-6">
                 <div>
-                  <p class="subhead text-[clamp(1.1rem,0.9rem+0.9vw,1.75rem)] text-white/90">{item.data.headline}</p>
-                  <h3 class="display display-xl mt-2">{item.data.title}</h3>
+                  <h3 class="display display-lg">{item.data.title}</h3>
+                  <p class="subhead mt-1.5 text-white/85">{item.data.headline}</p>
                 </div>
-                <div class="hidden flex-col items-end gap-4 sm:flex">
-                  <span class="meta text-white/85">
-                    {item.data.sector} · {item.data.year}
-                  </span>
-                  <span class="arrow-circle stack-arrow">
-                    <Icon name="arrow-up-right" class="size-5" />
-                  </span>
-                </div>
+                <span class="arrow-circle stack-arrow max-sm:hidden">
+                  <Icon name="arrow-up-right" class="size-5" />
+                </span>
               </div>
             </div>
           </a>

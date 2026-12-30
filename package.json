@@ -2,7 +2,7 @@
   "name": "lucenta-astro-theme",
   "description": "An Astro theme for design studios, creative agencies and portfolios: bold case studies in each project's own colour, a full-width work showcase, scroll-lit type, a filterable work index, services, a studio page, a journal and a project enquiry form.",
   "type": "module",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "author": "Andrei Alba",
   "license": "MIT",
   "private": true,

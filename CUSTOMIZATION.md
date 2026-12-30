@@ -31,26 +31,27 @@ The footer columns are `footerNavigation`; its Services column lists every servi
 
 Each project is a folder in [src/content/work](./src/content/work) with an `index.md`, its `cover.jpg`, and any stills. The folder name is the id and the URL: `halden/` becomes `/work/halden/`. The body of `index.md` is the case study.
 
-| Field         | Notes                                                                                                              |
-| ------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `title`       | The client's name, up to 24 characters. It is set very large, so shorter is better.                                |
-| `headline`    | The italic line under the name, up to 60 characters.                                                               |
-| `summary`     | 40 to 240 characters, used on the case study and as the meta description.                                          |
-| `disciplines` | One or more keys from [src/config/work.ts](./src/config/work.ts). They drive the filters on the work index.        |
-| `sector`      | A short label, such as "Coffee roaster".                                                                           |
-| `year`        | The year the project launched. The work index is sorted newest first.                                              |
-| `location`    | Optional.                                                                                                          |
-| `color`       | The project's own colour as a six-digit hex. It paints the case study header, the list hover and the dot on cards. |
-| `ink`         | `light` or `dark`: the text colour that reads best on `color`.                                                     |
-| `cover`       | A landscape image, at least 2000px wide.                                                                           |
-| `coverAlt`    | Describes the cover.                                                                                               |
-| `stills`      | A list of `{ src, alt }`. The first sits beside the testimonial (portrait works best); the rest run full width.    |
-| `results`     | Up to four `{ value, label }` figures.                                                                             |
-| `testimonial` | Optional `{ quote, name, role }`.                                                                                  |
-| `credits`     | A list of `{ role, name }`.                                                                                        |
-| `website`     | Optional link to the live project.                                                                                 |
-| `featured`    | Featured projects appear on the homepage, in `order`, up to `selectedWork.limit`.                                  |
-| `draft`       | Hidden from production builds.                                                                                     |
+| Field         | Notes                                                                                                                               |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `title`       | The client's name, up to 24 characters. It is set very large, so shorter is better.                                                 |
+| `headline`    | The italic line under the name, up to 60 characters.                                                                                |
+| `summary`     | 40 to 240 characters, used on the case study and as the meta description.                                                           |
+| `disciplines` | One or more keys from [src/config/work.ts](./src/config/work.ts). They drive the filters on the work index.                         |
+| `sector`      | A short label, such as "Coffee roaster".                                                                                            |
+| `year`        | The year the project launched. The work index is sorted newest first.                                                               |
+| `location`    | Optional.                                                                                                                           |
+| `color`       | The project's own colour as a six-digit hex. It paints the case study header, the list hover and the dot on cards.                  |
+| `ink`         | `light` or `dark`: the text colour that reads best on `color`.                                                                      |
+| `cover`       | A landscape image, at least 2000px wide.                                                                                            |
+| `coverAlt`    | Describes the cover.                                                                                                                |
+| `stills`      | A list of `{ src, alt }`. The first sits beside the testimonial (portrait works best); the rest run full width.                     |
+| `wall`        | Optional: exactly nine `{ src, alt }` landscape images. The fifth fills the screen, then the view pulls back to all nine on scroll. |
+| `results`     | Up to four `{ value, label }` figures.                                                                                              |
+| `testimonial` | Optional `{ quote, name, role }`.                                                                                                   |
+| `credits`     | A list of `{ role, name }`.                                                                                                         |
+| `website`     | Optional link to the live project.                                                                                                  |
+| `featured`    | Featured projects appear on the homepage, in `order`, up to `selectedWork.limit`.                                                   |
+| `draft`       | Hidden from production builds.                                                                                                      |
 
 The disciplines themselves are in [src/config/work.ts](./src/config/work.ts). Add, rename or remove keys there; a project that names a key that no longer exists fails the build.
 
@@ -68,7 +69,7 @@ Each entry is a folder in [src/content/journal](./src/content/journal) with an `
 
 ## Pages
 
-- **Homepage**: the copy is in [src/config/home.ts](./src/config/home.ts). `hero.lines` are the lines of the headline, and `hero.capsuleLine` is the one that ends in the capsule of cycling project covers. `manifesto.text` is the paragraph that lights up word by word. `figures` are the counters, `testimonial` the quote under the client marquee.
+- **Homepage**: the copy is in [src/config/home.ts](./src/config/home.ts). `hero.lines` are the lines of the headline. `manifesto.text` is the paragraph that lights up word by word. `figures` are the counters, `testimonial` the quote under the client marquee.
 - **Studio**: [src/config/studio.ts](./src/config/studio.ts) holds the lead, story paragraphs, the four `approach` steps (also used on the services page), `recognition`, and the careers band. The two studio photographs are in [src/assets/studio](./src/assets/studio).
 - **Clients**: [src/config/clients.ts](./src/config/clients.ts) lists the logos in the homepage marquee and the studio grid. Each `logo` is the name of an SVG in [src/assets/clients](./src/assets/clients), drawn in `currentColor`.
 - **Contact**: [src/config/contact.ts](./src/config/contact.ts) holds the lead, the budget and timing options, the thank-you message, and the FAQ. The interest chips come from the services.
@@ -97,9 +98,9 @@ Section reveals and parallax use CSS scroll-driven animations: `.reveal` and `.r
 
 Colours, spacing and radii are custom properties at the top of [src/styles/global.css](./src/styles/global.css): `--paper`, `--paper-2`, `--ink`, `--ink-2`, `--mute`, the rules `--line` and `--line-strong`, and the accent `--signal`. `.on-ink` flips the tokens for a dark section, and `.on-tint` with `ink-light` or `ink-dark` paints a section in `--tint` (a project's colour).
 
-Lucenta self-hosts two families in [public/fonts](./public/fonts), each with its license: **Epilogue** for headlines (`--font-display`) and **Mona Sans** for text (`--font-sans`). To swap typefaces, replace the `@font-face` rules and the font tokens in `global.css`, and update the font preloads in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro).
+Lucenta self-hosts **Mona Sans** in [public/fonts](./public/fonts), with its license. `--font-display` sets the headlines and `--font-sans` the text; both use it by default. To swap typefaces, replace the `@font-face` rules and the font tokens in `global.css`, and update the font preload in [src/layouts/BaseLayout.astro](./src/layouts/BaseLayout.astro).
 
-The display sizes are `.display-xxl`, `.display-xl`, `.display-lg`, `.display-md` and `.display-sm`, each a fluid `clamp()`.
+The display sizes are `.display-xxl`, `.display-xl`, `.display-lg`, `.display-md` and `.display-sm`, each a fluid `clamp()`. `.statement` sets running text large, as in the manifesto and quotes.
 
 ## Feeds and SEO
 

@@ -37,7 +37,7 @@ const path = Astro.url.pathname;
           siteConfig.socials.map((social) => (
             <li>
               <a href={social.href} class="social-icon menu-social" aria-label={social.label} {...outbound(social.href, "me noopener")}>
-                <Icon name={socialIcon(social.label)} class="size-6" />
+                <Icon name={socialIcon(social.label)} class="size-5" />
               </a>
             </li>
           ))
@@ -85,8 +85,8 @@ const path = Astro.url.pathname;
   }
 
   .menu-social {
-    width: 4rem;
-    height: 4rem;
+    width: 3rem;
+    height: 3rem;
   }
 
   .menu-item {
@@ -101,15 +101,15 @@ const path = Astro.url.pathname;
 
   .menu-link {
     display: flex;
-    align-items: flex-start;
+    align-items: baseline;
     gap: 1rem;
-    padding-block: 0.9rem 0.6rem;
-    font-size: clamp(2.5rem, 11vw, 5rem);
+    padding-block: 0.9rem;
+    font-size: clamp(1.9rem, 1.4rem + 2.4vw, 2.75rem);
     transition: color 0.3s;
   }
 
   .menu-link .meta {
-    padding-top: 0.6rem;
+    width: 1.25rem;
   }
 
   .menu-link[aria-current="page"] {

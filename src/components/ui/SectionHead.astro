@@ -1,5 +1,6 @@
 ---
-import Button from "@/components/ui/Button.astro";
+import Icon from "@/components/ui/Icon.astro";
+import Roll from "@/components/ui/Roll.astro";
 
 interface Props {
   title: string;
@@ -15,5 +16,12 @@ const { title, id, link, class: className } = Astro.props;
   <h2 id={id} class="display display-lg reveal">
     {title}
   </h2>
-  {link && <Button href={link.href} label={link.label} variant="ghost" class="reveal" />}
+  {
+    link && (
+      <a href={link.href} class="text-link reveal">
+        <Roll text={link.label} />
+        <Icon name="arrow-right" class="size-4" />
+      </a>
+    )
+  }
 </div>

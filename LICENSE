@@ -24,8 +24,6 @@ SOFTWARE.
 
 Third-party assets bundled with this theme keep their own licenses:
 
-- Epilogue (public/fonts/epilogue) — SIL Open Font License 1.1.
-  See public/fonts/epilogue/LICENSE.txt.
 - Mona Sans (public/fonts/mona-sans) — SIL Open Font License 1.1.
   See public/fonts/mona-sans/LICENSE.txt.
 - Lucide icons (src/icons/lucide) — ISC License.

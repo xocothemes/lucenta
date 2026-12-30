@@ -22,10 +22,10 @@ const marks = clients
 
 <BaseLayout title="Studio" description={studio.lead} image={space} imageAlt="The Lucenta studio">
   <section class="shell pt-[calc(var(--header-h)+clamp(3rem,7vw,7rem))]">
-    <h1 class="display display-xl max-w-[13ch]">
+    <h1 class="display display-xl max-w-[16ch]">
       <span class="mask-line" style="--i:1"><span>A small studio with a loud point of view</span></span>
     </h1>
-    <p class="lead rise mt-10 max-w-[52ch]" style="--i:4">{noOrphan(studio.lead)}</p>
+    <p class="lead rise mt-7 max-w-[52ch]" style="--i:4">{noOrphan(studio.lead)}</p>
   </section>
 
   <div class="mt-[clamp(3rem,7vw,6rem)] px-(--gutter)">
@@ -42,14 +42,14 @@ const marks = clients
     </div>
     <div class="flex flex-col justify-between gap-12 lg:col-span-6 lg:col-start-7">
       <div class="grid gap-6">
-        {studio.story.map((paragraph) => <p class="display display-sm reveal leading-[1.12] font-semibold">{noOrphan(paragraph)}</p>)}
+        {studio.story.map((paragraph) => <p class="statement story reveal">{noOrphan(paragraph)}</p>)}
       </div>
       <dl class="grid grid-cols-2 gap-x-6 gap-y-10">
         {
           figures.map((figure) => (
             <div class="reveal flex flex-col">
               <dt class="meta">{figure.label}</dt>
-              <dd class="display display-lg mt-auto pt-3">
+              <dd class="display display-lg mt-auto pt-2">
                 <span data-count={figure.value}>{figure.value}</span>
                 {figure.suffix}
               </dd>
@@ -94,7 +94,7 @@ const marks = clients
                 )}
               </div>
             </div>
-            <p class="mt-3 max-w-[42ch] text-[0.95rem] text-mute">{noOrphan(person.body?.trim() ?? "")}</p>
+            <p class="mt-3 max-w-[42ch] text-[0.9375rem] text-mute">{noOrphan(person.body?.trim() ?? "")}</p>
           </li>
         ))
       }
@@ -109,7 +109,7 @@ const marks = clients
       {
         recognition.map((row) => (
           <li class="award reveal">
-            <span class="award-name display text-[clamp(1.2rem,0.95rem+0.8vw,1.75rem)]">{row.award}</span>
+            <span class="award-name display display-sm">{row.award}</span>
             <span class="award-body text-ink-2">{row.body}</span>
             <span class="award-project font-medium">{row.project}</span>
             <span class="award-year meta text-right">{row.year}</span>
@@ -135,7 +135,7 @@ const marks = clients
     <div class="shell grid items-end gap-10 py-[clamp(4rem,8vw,8rem)] lg:grid-cols-12">
       <h2 id="careers-title" class="display display-xl lg:col-span-7">{careers.title}</h2>
       <div class="lg:col-span-5">
-        <p class="text-lg">{careers.text}</p>
+        <p class="lead text-inherit">{careers.text}</p>
         <a href={`mailto:${careers.email}`} class="btn mt-8">
           <span class="roll"><span data-text={careers.email}>{careers.email}</span></span>
           <span class="btn-dot bg-paper! text-ink!"><Icon name="arrow-right" class="size-4" /></span>
@@ -146,6 +146,10 @@ const marks = clients
 </BaseLayout>
 
 <style>
+  .story {
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  }
+
   .studio-hero {
     border-radius: var(--radius);
   }
@@ -239,6 +243,6 @@ const marks = clients
 
   .careers .btn {
     background: #0d0d0c;
-    color: #f3f1ec;
+    color: #ffffff;
   }
 </style>

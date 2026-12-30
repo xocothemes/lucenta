@@ -135,6 +135,26 @@ if (!reduce) {
     });
   }
 
+  /* The middle image of a wall fills the screen, then the view pulls back to all nine. */
+  for (const el of all("[data-wall]")) {
+    const grid = el.querySelector<HTMLElement>("[data-wall-grid]");
+    const middle = grid?.children[Math.floor(grid.children.length / 2)];
+    if (!grid || !(middle instanceof HTMLElement)) continue;
+    el.setAttribute("data-pinned", "");
+    updaters.push(() => {
+      const rect = el.getBoundingClientRect();
+      const t = clamp(-rect.top / (rect.height - grid.offsetHeight) / 0.85);
+      const open = t * t * (3 - 2 * t);
+      const full = Math.max(
+        grid.offsetWidth / middle.offsetWidth,
+        grid.offsetHeight / middle.offsetHeight,
+      );
+      /* An even ratio per step keeps the pull back at a steady speed. */
+      grid.style.transform = `scale(${Math.pow(full, 1 - open).toFixed(4)})`;
+      grid.style.setProperty("--open", open.toFixed(3));
+    });
+  }
+
   let queued = false;
   const run = () => {
     queued = false;

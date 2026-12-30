@@ -29,20 +29,14 @@ const marks = clients
     </ul>
   </div>
 
-  <figure class="shell mt-[clamp(4rem,8vw,8rem)] grid gap-4 lg:grid-cols-12 lg:gap-10">
-    <span class="quote-mark reveal lg:col-span-2" aria-hidden="true">“</span>
-    <div class="lg:col-span-10">
-      <blockquote class="quote reveal">
-        <p>{noOrphan(testimonial.quote)}</p>
-      </blockquote>
-      <figcaption class="reveal mt-10 flex items-center gap-4">
-        <span class="h-px w-12 bg-ink"></span>
-        <span>
-          <span class="block font-semibold">{testimonial.name}</span>
-          <span class="block text-mute">{testimonial.role}</span>
-        </span>
-      </figcaption>
-    </div>
+  <figure class="shell mt-[clamp(3.5rem,7vw,7rem)]">
+    <blockquote class="statement reveal max-w-[40ch] text-balance">
+      <p>“{noOrphan(testimonial.quote)}”</p>
+    </blockquote>
+    <figcaption class="reveal mt-8">
+      <span class="block font-medium">{testimonial.name}</span>
+      <span class="block text-mute">{testimonial.role}</span>
+    </figcaption>
   </figure>
 </section>
 
@@ -84,21 +78,5 @@ const marks = clients
     .marquee-item[aria-hidden] {
       display: none;
     }
-  }
-
-  .quote-mark {
-    height: 0.5em;
-    font-size: clamp(7rem, 5rem + 10vw, 16rem);
-    line-height: 0.7;
-    color: var(--signal);
-  }
-
-  .quote {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.6rem, 0.9rem + 2vw, 3rem);
-    line-height: 1.08;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
   }
 </style>

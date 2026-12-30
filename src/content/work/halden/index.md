@@ -13,8 +13,25 @@ coverAlt: Three terracotta coffee bags printed with cream sun marks on stepped p
 stills:
   - src: ./still-1.jpg
     alt: A cream espresso cup on a terracotta saucer in a beam of hard light on cobalt blue
+wall:
+  - src: ./wall-cups.jpg
+    alt: A stack of cream paper cups with terracotta sleeves printed with a sun mark
+  - src: ./wall-row.jpg
+    alt: Six terracotta coffee bags in a row, each printed with a different sun
+  - src: ./wall-pour.jpg
+    alt: Water pouring from a terracotta kettle over a glass dripper, beside a coffee bag
+  - src: ./wall-beans.jpg
+    alt: Roasted coffee beans filling a terracotta bowl on a cobalt table
   - src: ./still-2.jpg
     alt: A terracotta coffee bag and a diagonal stream of roasted beans on a cobalt surface
+  - src: ./wall-tiles.jpg
+    alt: Glossy cobalt blue tiles with one painted with a cream sun
+  - src: ./wall-tins.jpg
+    alt: Three terracotta coffee tins with cream lids on stepped blocks
+  - src: ./wall-sign.jpg
+    alt: A round cream sign with a terracotta sun hanging from a cobalt wall
+  - src: ./wall-tote.jpg
+    alt: A cream canvas tote bag printed with a terracotta sun on a cobalt wall
 results:
   - value: "2×"
     label: Wholesale accounts in six months

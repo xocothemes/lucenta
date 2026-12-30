@@ -9,12 +9,13 @@
 
 **Live preview:** https://lucenta.xocoweb.workers.dev/
 
-Lucenta is a free Astro theme for design studios, creative agencies and portfolios that want the work to do the talking. It is simple in structure and loud in execution: heavy, tightly set headlines, full-bleed case-study imagery, and every project painted in its own colour. Work, people and the journal are linked content collections, and the output is static.
+Lucenta is a free Astro theme for design studios, creative agencies and portfolios that want the work to do the talking. It pairs quiet, medium-weight headlines on white with full-bleed case-study imagery, and paints every project in its own colour. Work, people and the journal are linked content collections, and the output is static.
 
 ## Features
 
-- A hero headline with a capsule of cycling project images, and a full-bleed reel that grows from a card as it scrolls in
+- A centred hero above a full-bleed reel of project images that grows from a card as it scrolls in
 - Featured case studies as full-width image cards on the homepage
+- An optional case study image wall that opens on one full-screen image and pulls back to nine on scroll
 - Case studies in each project's own colour, with a parallax cover, stills, a testimonial, results, credits and a next project link
 - Shared-element page transitions: a project card's image morphs into the case study cover
 - A work index filtered by discipline, with a grid and a list view whose rows flood with the project colour
@@ -37,7 +38,7 @@ Lucenta is a free Astro theme for design studios, creative agencies and portfoli
 - Tailwind CSS 4 via the Vite plugin
 - Vite 8, TypeScript, Astro content collections with references
 - `@astrojs/sitemap`, `@astrojs/rss`, Sharp
-- Self-hosted Epilogue and Mona Sans, Lucide and Bootstrap Icons, each with its license notice
+- Self-hosted Mona Sans, Lucide and Bootstrap Icons, each with its license notice
 
 ## Requirements
 
@@ -91,7 +92,6 @@ MIT: free for personal and commercial projects. See [LICENSE](./LICENSE), which 
 
 ## Credits
 
-- [Epilogue](https://github.com/Etcetera-Type-Co/Epilogue) by Etcetera Type Co, under the SIL Open Font License
 - [Mona Sans](https://github.com/github/mona-sans) by GitHub, under the SIL Open Font License
 - The fictional client logos are set in typefaces under the SIL Open Font License, converted to outlines
 - [Lucide](https://lucide.dev/), under the ISC License

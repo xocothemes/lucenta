@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import { Image, getImage } from "astro:assets";
 import Icon from "@/components/ui/Icon.astro";
 import Roll from "@/components/ui/Roll.astro";
+import ImageWall from "@/components/work/ImageWall.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { noOrphan } from "@/lib/format";
 import { outbound } from "@/lib/links";
@@ -53,10 +54,10 @@ const facts = [
         {data.disciplines.map((key) => <li class="chip chip-sm text-ink">{disciplineLabel(key)}</li>)}
       </ul>
 
-      <h1 class="display case-title mt-[clamp(1.75rem,3vw,2.75rem)]">
+      <h1 class="display case-title mt-6">
         <span class="mask-line" style="--i:1"><span>{data.title}</span></span>
       </h1>
-      <p class="subhead rise mt-4 text-[clamp(1.25rem,0.9rem+1.4vw,2.25rem)]" style="--i:2">{data.headline}</p>
+      <p class="subhead rise mt-3" style="--i:2">{data.headline}</p>
 
       <div class="rise mt-[clamp(2.5rem,5vw,4.5rem)] grid gap-10 lg:grid-cols-12" style="--i:3">
         <dl class="grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:col-span-6 lg:grid-cols-3">
@@ -117,13 +118,13 @@ const facts = [
         </div>
         {data.testimonial ? (
           <figure class="lg:col-span-6">
-            <blockquote class="case-quote reveal">
+            <blockquote class="statement reveal text-balance">
               <p>“{noOrphan(data.testimonial.quote)}”</p>
             </blockquote>
             <figcaption class="reveal mt-8 flex items-center gap-4">
               <span class="h-0.5 w-10" style={`background:${data.color}`} />
               <span>
-                <span class="block font-semibold">{data.testimonial.name}</span>
+                <span class="block font-medium">{data.testimonial.name}</span>
                 <span class="block text-mute">{data.testimonial.role}</span>
               </span>
             </figcaption>
@@ -148,6 +149,14 @@ const facts = [
   }
 
   {
+    data.wall.length > 0 && (
+      <div class="mt-[clamp(3rem,7vw,7rem)]">
+        <ImageWall images={data.wall} />
+      </div>
+    )
+  }
+
+  {
     data.results.length > 0 && (
       <section class="shell section" aria-labelledby="results-title">
         <h2 id="results-title" class="display display-lg">
@@ -156,7 +165,7 @@ const facts = [
         <dl class="mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {data.results.map((result) => (
             <div class="reveal flex flex-col-reverse justify-end">
-              <dt class="mt-4 max-w-[24ch] text-lg text-ink-2">{noOrphan(result.label)}</dt>
+              <dt class="mt-2 max-w-[28ch] text-ink-2">{noOrphan(result.label)}</dt>
               <dd class="display display-xl">{result.value}</dd>
             </div>
           ))}
@@ -194,8 +203,8 @@ const facts = [
               Next project
               <Icon name="arrow-right" class="size-4" />
             </p>
-            <p class="display display-xxl mt-6">{next.data.title}</p>
-            <p class="subhead mt-4 text-[clamp(1.2rem,0.9rem+1.2vw,2rem)]">{next.data.headline}</p>
+            <p class="display display-xxl mt-4">{next.data.title}</p>
+            <p class="subhead mt-3">{next.data.headline}</p>
           </div>
           <div class="media next-media lg:col-span-5" data-vt={transitionName(next)}>
             <Image src={next.data.cover} alt="" widths={[600, 1000, 1400]} sizes="(min-width: 64rem) 40vw, 100vw" class="zoom-img" />
@@ -212,8 +221,9 @@ const facts = [
   }
 
   .case-title {
-    font-size: clamp(3.2rem, 0.6rem + 10.5vw, 14rem);
-    line-height: 0.85;
+    font-size: clamp(2.75rem, 1.6rem + 4.4vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
   }
 
   .case-cover {
@@ -230,7 +240,7 @@ const facts = [
   }
 
   .case-prose {
-    font-size: clamp(1.15rem, 1rem + 0.45vw, 1.4rem);
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   }
 
   .still-portrait {
@@ -241,15 +251,6 @@ const facts = [
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .case-quote {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.5rem, 0.9rem + 1.8vw, 2.6rem);
-    line-height: 1.1;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
   }
 
   .next-media {

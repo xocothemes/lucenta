@@ -2,6 +2,21 @@
 
 All notable changes to Lucenta are documented here.
 
+## 2.0.0 - 2026-12-30
+
+- Set headlines in Mona Sans at a medium weight.
+- Reduced the type scale across all pages.
+- Set small labels in sentence case.
+- Changed section links to text links.
+- Restyled the homepage testimonial.
+- Changed the default background to white.
+- Centred the homepage hero and set its headline across two lines.
+- Removed the image capsule from the homepage headline.
+- Added an image wall to case studies that pulls back from one image to nine on scroll.
+- Changed the work page to an even two-column grid.
+- Removed the sector and year from the homepage project cards.
+- Removed Epilogue.
+
 ## 1.0.1 - 2026-12-11
 
 - Updated Astro to 7.5.0 and other dependencies.
